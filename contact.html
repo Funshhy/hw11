@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Contact</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Theme CSS -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .form-section { max-width: 720px; margin: 2rem auto; padding: 1rem; }
+    .help-block { margin-top: 4px; }
+
+    /* Make inputs readable regardless of theme */
+    input.form-control,
+    textarea.form-control {
+      color: #000 !important;
+      background-color: #fff !important;
+      border: 1px solid #ccc !important;
+    }
+    input::placeholder, textarea::placeholder { color: #999 !important; }
+
+    /* Force Bootstrap-like validation colors even if theme overrides them */
+    .has-error .form-control  { border-color: #a94442 !important; box-shadow: none !important; }
+    .has-success .form-control{ border-color: #3c763d !important; box-shadow: none !important; }
+    .has-error  .help-block   { color: #a94442 !important; }
+    .has-success.help-block,
+    .has-success .help-block  { color: #3c763d !important; }
+
+    /* Wizard visibility + completed step look */
+    .wizard-hidden { display: none; }
+    .wizard-step-complete .form-control {
+      background-color: #f7f7f7 !important;
+      cursor: not-allowed;
+    }
+
+    /* Ensure the submit button is visible when shown */
+    .btn-primary {
+      background: #337ab7 !important;
+      border-color: #2e6da4 !important;
+      color: #fff !important;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="form-section">
+    <h1>Contact Us</h1>
+
+    <form id="contactForm" novalidate>
+      <!-- FIRST NAME -->
+      <div class="form-group" id="group-firstName">
+        <label for="firstName">First Name</label>
+        <input id="firstName" name="firstName" type="text" class="form-control" placeholder="e.g., Anne-Marie" required aria-describedby="firstNameHelp">
+        <p class="help-block" id="firstNameHelp" aria-live="polite" role="alert"></p>
+      </div>
+
+      <!-- LAST NAME -->
+      <div class="form-group" id="group-lastName">
+        <label for="lastName">Last Name</label>
+        <input id="lastName" name="lastName" type="text" class="form-control" placeholder="e.g., O'Neill" required aria-describedby="lastNameHelp">
+        <p class="help-block" id="lastNameHelp" aria-live="polite" role="alert"></p>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="form-group" id="group-email">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" class="form-control" placeholder="name@example.com" required aria-describedby="emailHelp">
+        <p class="help-block" id="emailHelp" aria-live="polite" role="alert"></p>
+      </div>
+
+      <!-- PHONE -->
+      <div class="form-group" id="group-phone">
+        <label for="phone">Phone Number (10 digits, numbers only)</label>
+        <input id="phone" name="phone" type="tel" class="form-control" placeholder="2105551234" required aria-describedby="phoneHelp">
+        <p class="help-block" id="phoneHelp" aria-live="polite" role="alert"></p>
+      </div>
+
+      <!-- USERNAME -->
+      <div class="form-group" id="group-username">
+        <label for="username">Username (min 6 chars)</label>
+        <input id="username" name="username" type="text" class="form-control" required aria-describedby="usernameHelp">
+        <p class="help-block" id="usernameHelp" aria-live="polite" role="alert"></p>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group" id="group-password">
+        <label for="password">Password (min 6 chars)</label>
+        <input id="password" name="password" type="password" class="form-control" required aria-describedby="passwordHelp">
+        <p class="help-block" id="passwordHelp" aria-live="polite" role="alert"></p>
+      </div>
+
+      <!-- COMMENTS -->
+      <div class="form-group" id="group-comments">
+        <label for="comments">Comments</label>
+        <textarea id="comments" name="comments" class="form-control" rows="5" placeholder="Your message..." required aria-describedby="commentsHelp"></textarea>
+        <p class="help-block" id="commentsHelp" aria-live="polite" role="alert"></p>
+      </div>
+
+      <button type="submit" class="btn btn-primary wizard-hidden" id="submitBtn">Submit</button>
+      <span id="formStatus" style="margin-left:10px;"></span>
+    </form>
+  </main>
+
+  <!-- Load validator LAST + cache-buster -->
+  <script src="js/validation.js?v=8"></script>
+</body>
+</html>
